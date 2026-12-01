@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AZIZIVISUALS. — Capturing Moments, Creating Memories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0e0d0c;
+      --bg-card: #171513;
+      --bg-card-elevated: #221e1b;
+      --accent-taupe: #66584c;
+      --accent-taupe-hover: #7d6c5d;
+      --accent-pill: #36302b;
+      --text-primary: #f4f2f0;
+      --text-secondary: #a8a29e;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-smooth: all 0.38s var(--ease-out-smooth);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    html,
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Efek Sorotan Cahaya Diagonal Menyatu Mulus */
+    .ambient-light {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 45%, transparent 80%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Watermark Logo Latar Belakang (Setengah & Samar) */
+    .watermark-logo {
+      position: absolute;
+      width: 520px;
+      height: auto;
+      opacity: 0.03;
+      mix-blend-mode: screen;
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
+      transition: transform 0.8s var(--ease-out-smooth), opacity 0.8s var(--ease-out-smooth);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Transisi Smooth Berurutan Antar Bagian Saat Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 0.78s var(--ease-out-smooth), transform 0.78s var(--ease-out-smooth);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .reveal .stagger-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s var(--ease-out-smooth), transform 0.6s var(--ease-out-smooth);
+    }
+
+    .reveal.active .stagger-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal.active .stagger-item:nth-child(1) { transition-delay: 0.06s; }
+    .reveal.active .stagger-item:nth-child(2) { transition-delay: 0.14s; }
+    .reveal.active .stagger-item:nth-child(3) { transition-delay: 0.22s; }
+    .reveal.active .stagger-item:nth-child(4) { transition-delay: 0.30s; }
+    .reveal.active .stagger-item:nth-child(5) { transition-delay: 0.38s; }
+
+    /* Navbar Pill Tetap Mengikuti Saat Scroll */
+    header {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      display: flex;
+      justify-content: center;
+      padding: 0 12px;
+      width: 100%;
+      pointer-events: none;
+      transition: transform 0.4s var(--ease-out-smooth);
+    }
+
+    nav {
+      pointer-events: auto;
+      background: rgba(24, 22, 20, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      padding: 7px 10px;
+      border-radius: 50px;
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      max-width: 100%;
+      transition: var(--transition-smooth);
+    }
+
+    .nav-btn {
+      background: #23201e;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: var(--transition-smooth);
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: var(--accent-taupe);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(102, 88, 76, 0.35);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 120px 0 80px;
+      position: relative;
+    }
+
+    .brand-tag {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4.5vw, 3.1rem);
+      font-weight: 300;
+      letter-spacing: 1.5px;
+      line-height: 1.25;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .hero-sub {
+      font-size: 0.78rem;
+      letter-spacing: 2.5px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-taupe);
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: 0 6px 20px rgba(102, 88, 76, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-taupe-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(102, 88, 76, 0.42);
+    }
+
+    .btn-primary:active {
+      transform: translateY(-1px) scale(0.97);
+    }
+
+    .btn-secondary {
+      background: #1c1917;
+      color: var(--text-primary);
+      padding: 12px 26px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-secondary:hover {
+      background: #292522;
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(-1px) scale(0.97);
+    }
+
+    /* About / Intro Section */
+    .about-section {
+      padding: 60px 0 100px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .about-photo {
+      width: 100%;
+      height: 340px;
+      background: #23201e;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .about-photo:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: transform 0.65s var(--ease-out-smooth);
+    }
+
+    .about-photo:hover img {
+      transform: scale(1.05);
+    }
+
+    .about-text h2 {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-weight: 300;
+      letter-spacing: 1px;
+      line-height: 1.3;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .about-text p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+
+    /* Section Title General */
+    .section-header {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* OUR SERVICE SECTION (TOMBOL PER PAKET) */
+    .service-section {
+      padding: 90px 0 110px;
+      position: relative;
+    }
+
+    .pricing-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .package-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: var(--transition-smooth);
+    }
+
+    .package-block.align-right {
+      align-items: flex-end;
+    }
+
+    /* Tombol Buka/Tutup Per Paket */
+    .package-toggle-btn {
+      background: var(--accent-pill);
+      color: var(--text-primary);
+      padding: 12px 26px;
+      border-radius: 30px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      width: fit-content;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: var(--transition-smooth);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .package-toggle-btn:hover {
+      background: var(--accent-taupe);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .package-toggle-btn:active {
+      transform: scale(0.97);
+    }
+
+    .package-block.open .package-toggle-btn {
+      background: var(--accent-taupe);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .pkg-chevron {
+      display: inline-block;
+      font-size: 0.85rem;
+      transition: transform 0.38s var(--ease-out-smooth);
+    }
+
+    .package-block.open .pkg-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Panel Konten Paket yang Muncul/Hilang Halus */
+    .package-collapsible {
+      width: 100%;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: max-height 0.55s var(--ease-out-smooth),
+                  opacity 0.42s var(--ease-out-smooth),
+                  transform 0.45s var(--ease-out-smooth);
+    }
+
+    .package-block.open .package-collapsible {
+      max-height: 700px;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      padding-top: 4px;
+      padding-bottom: 6px;
+    }
+
+    .package-row {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 20px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .package-block.align-right .package-row {
+      grid-template-columns: 280px 1fr;
+    }
+
+    .benefit-card,
+    .price-card {
+      background: linear-gradient(145deg, #161412, #0f0e0d);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 32px 34px;
+      transition: var(--transition-smooth);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .package-row:hover .benefit-card,
+    .package-row:hover .price-card,
+    .package-row.selected .benefit-card,
+    .package-row.selected .price-card {
+      border-color: var(--accent-taupe);
+      transform: translateY(-4px);
+      background: linear-gradient(145deg, #1f1b18, #141210);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .benefit-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .benefit-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .benefit-card li {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .benefit-card li::before {
+      content: "•";
+      color: var(--accent-taupe);
+      font-weight: bold;
+      font-size: 1.15rem;
+    }
+
+    .price-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .price-card .amount {
+      font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #fff;
+      transition: var(--transition-smooth);
+    }
+
+    .package-row:hover .price-card .amount {
+      transform: scale(1.04);
+    }
+
+    .price-card .book-hint {
+      font-size: 0.82rem;
+      color: var(--accent-taupe-hover);
+      margin-top: 8px;
+      opacity: 0.9;
+    }
+
+    /* CHECK AVAILABILITY SECTION */
+    .schedule-section {
+      padding: 110px 0;
+    }
+
+    .calendar-box {
+      background: #1c1815;
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 26px;
+      max-width: 720px;
+      margin: 0 auto;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+      transition: var(--transition-smooth);
+    }
+
+    .calendar-box:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .calendar-inner {
+      background: #141210;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .calendar-header h3 {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .cal-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cal-nav button {
+      background: #26211d;
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .cal-nav button:hover {
+      background: var(--accent-taupe);
+      transform: translateY(-1px);
+    }
+
+    .cal-nav button:active {
+      transform: scale(0.94);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      transition: opacity 0.25s var(--ease-out-smooth), transform 0.25s var(--ease-out-smooth);
+    }
+
+    .calendar-grid.is-switching {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .cal-day {
+      background: #2b241f;
+      color: var(--text-primary);
+      padding: 11px 0;
+      text-align: center;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition-smooth);
+    }
+
+    .cal-day:hover {
+      background: var(--accent-taupe);
+      transform: scale(1.06);
+    }
+
+    .cal-day:active {
+      transform: scale(0.96);
+    }
+
+    .cal-day.selected {
+      background: var(--accent-taupe-hover);
+      border-color: #fff;
+      font-weight: 600;
+      transform: scale(1.04);
+    }
+
+    .cal-day.booked {
+      background: #181513;
+      color: #57534e;
+      text-decoration: line-through;
+      cursor: not-allowed;
+      border-color: transparent;
+    }
+
+    .cal-day.booked:hover {
+      background: #181513;
+      transform: none;
+    }
+
+    .calendar-status {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      transition: opacity 0.28s var(--ease-out-smooth), transform 0.28s var(--ease-out-smooth);
+    }
+
+    .calendar-status.is-updating {
+      opacity: 0.35;
+      transform: translateY(4px);
+    }
+
+    .calendar-status a {
+      color: #e7d7c9;
+      font-weight: 500;
+      text-decoration: underline;
+      transition: color 0.25s ease;
+    }
+
+    .calendar-status a:hover {
+      color: #fff;
+    }
+
+    /* PORTFOLIO SECTION (SLIDESHOW DENGAN PREVIEW KANAN) */
+    .portfolio-section {
+      padding: 110px 0;
+    }
+
+    .portfolio-box {
+      background: #1c1815;
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 30px 22px 26px;
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      transition: var(--transition-smooth);
+    }
+
+    .portfolio-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: #2b2521;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 26px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--accent-taupe);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .tab-btn:active {
+      transform: scale(0.96);
+    }
+
+    .slideshow-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .portfolio-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 4px 18% 12px 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      width: 100%;
+      transition: opacity 0.32s var(--ease-out-smooth), transform 0.32s var(--ease-out-smooth);
+    }
+
+    .portfolio-track.is-switching {
+      opacity: 0;
+      transform: translateX(10px);
+    }
+
+    .portfolio-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .portfolio-slide {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+      background: #23201e;
+      border-radius: 16px;
+      height: 440px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.45s var(--ease-out-smooth), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .portfolio-slide:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .portfolio-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      transition: transform 0.65s var(--ease-out-smooth);
+    }
+
+    .portfolio-slide:hover img {
+      transform: scale(1.03);
+    }
+
+    .portfolio-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px 18px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+      color: #fff;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: var(--transition-smooth);
+    }
+
+    .caption-title {
+      line-height: 1.35;
+      text-align: left;
+    }
+
+    .slide-counter {
+      font-size: 0.74rem;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(4px);
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .slide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(24, 21, 19, 0.88);
+      color: #fff;
+      border: 1px solid var(--accent-taupe);
+      font-size: 1.15rem;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    .slide-arrow:hover {
+      background: var(--accent-taupe);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .slide-arrow:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    .slide-arrow.prev {
+      left: 8px;
+    }
+
+    .slide-arrow.next {
+      right: 8px;
+    }
+
+    .slide-hint {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 12px;
+    }
+
+    /* CONTACT SECTION */
+    .contact-section {
+      padding: 110px 0 96px;
+      text-align: center;
+      position: relative;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 34px;
+    }
+
+    .social-card {
+      width: 68px;
+      height: 68px;
+      background: #1f1b18;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .social-card:hover {
+      background: var(--accent-taupe);
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 0 12px 26px rgba(102, 88, 76, 0.42);
+    }
+
+    .social-card:active {
+      transform: translateY(-2px) scale(0.96);
+    }
+
+    .social-card svg {
+      width: 28px;
+      height: 28px;
+      transition: transform 0.35s var(--ease-out-smooth);
+    }
+
+    .social-card:hover svg {
+      transform: scale(1.06);
+    }
+
+    /* FOOTER DENGAN GARIS PRESISI & JARAK PROPORSIONAL */
+    footer.container {
+      padding-top: 0;
+      padding-bottom: 64px;
+    }
+
+    .footer-inner {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 34px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      transition: var(--transition-smooth);
+    }
+
+    .footer-inner strong {
+      color: var(--text-primary);
+      display: block;
+      font-size: 0.85rem;
+      letter-spacing: 1.8px;
+      margin-bottom: 8px;
+    }
+
+    /* ==========================================
+       PENYESUAIAN KHUSUS TAMPILAN HP (MOBILE)
+       ========================================== */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 22px;
+      }
+
+      header {
+        top: 12px;
+        padding: 0 8px;
+      }
+
+      nav {
+        padding: 5px 6px;
+        gap: 3px;
+        width: auto;
+        max-width: calc(100vw - 16px);
+      }
+
+      .nav-btn {
+        padding: 6px 9px;
+        font-size: 0.66rem;
+        letter-spacing: 0;
+      }
+
+      .watermark-logo {
+        width: 260px;
+      }
+
+      .hero {
+        padding: 88px 0 60px;
+      }
+
+      .hero h1 {
+        font-size: 1.55rem;
+      }
+
+      .hero-sub {
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        padding: 10px 20px;
+        font-size: 0.78rem;
+      }
+
+      .about-section {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 40px 0 76px;
+        text-align: center;
+      }
+
+      .about-photo {
+        max-width: 240px;
+        height: 300px;
+        margin: 0 auto;
+      }
+
+      .about-text {
+        padding: 0 8px;
+      }
+
+      .about-text h2 {
+        font-size: 1.25rem;
+        margin-bottom: 14px;
+      }
+
+      .about-text p {
+        font-size: 0.8rem;
+        line-height: 1.65;
+        text-align: center;
+      }
+
+      .section-header {
+        margin-bottom: 34px;
+      }
+
+      .section-header p {
+        font-size: 0.78rem;
+        padding: 0 8px;
+      }
+
+      .service-section {
+        padding: 76px 0 84px;
+      }
+
+      .schedule-section {
+        padding: 84px 0;
+      }
+
+      .portfolio-section {
+        padding: 84px 0;
+      }
+
+      .contact-section {
+        padding: 84px 0 72px;
+      }
+
+      .package-toggle-btn {
+        padding: 10px 20px;
+        font-size: 0.8rem;
+      }
+
+      .package-row,
+      .package-block.align-right .package-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .package-block.align-right {
+        align-items: flex-start;
+      }
+
+      .benefit-card,
+      .price-card {
+        padding: 22px 20px;
+      }
+
+      .benefit-card li {
+        font-size: 0.82rem;
+      }
+
+      .portfolio-box {
+        padding: 22px 14px 20px;
+      }
+
+      .portfolio-track {
+        padding-right: 16%;
+        gap: 12px;
+      }
+
+      .portfolio-slide {
+        flex: 0 0 84%;
+        height: 340px;
+      }
+
+      .portfolio-caption {
+        padding: 12px 14px;
+        font-size: 0.74rem;
+      }
+
+      .slide-counter {
+        font-size: 0.68rem;
+        padding: 3px 8px;
+      }
+
+      .slide-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
+      }
+
+      footer.container {
+        padding-bottom: 72px;
+      }
+
+      .footer-inner {
+        padding-top: 28px;
+        font-size: 0.74rem;
+      }
+
+      .footer-inner strong {
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .nav-btn {
+        padding: 5px 7px;
+        font-size: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="ambient-light"></div>
+
+    <!-- Navigasi Utama Tetap Muncul Saat Scroll -->
+    <header>
+      <nav>
+        <a href="#home" class="nav-btn active">Home</a>
+        <a href="#service" class="nav-btn" id="nav-service">Service</a>
+        <a href="#schedule" class="nav-btn">Schedule</a>
+        <a href="#portofolio" class="nav-btn">Portofolio</a>
+        <a href="#contact" class="nav-btn">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 1. HERO SECTION -->
+      <section id="home" class="hero container reveal">
+        <img src="Hoamm2.png" alt="" class="watermark-logo" style="top: -20px; left: -240px;" />
+        <div class="brand-tag stagger-item">AZIZIVISUALS.</div>
+        <h1 class="stagger-item">EVERY MOMENT DESERVES<br />TO BE REMEMBERED.</h1>
+        <div class="hero-sub stagger-item">WE SAVE YOUR STORY IN A FRAME</div>
+        <div class="hero-actions stagger-item">
+          <a href="https://wa.me/message/XCKJQHP3XVEUC1" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Book via Whatsapp
+          </a>
+          <button type="button" class="btn-secondary" id="hero-service-btn">
+            View our Service
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. ABOUT SECTION -->
+      <section class="about-section container reveal">
+        <div class="about-photo stagger-item">
+          <img src="127220.jpg.jpeg" alt="Azizivisuals Photography" />
+        </div>
+        <div class="about-text stagger-item">
+          <h2>CAPTURING MOMENTS,<br />CREATING MEMORIES.</h2>
+          <p>
+            Azizivisuals hadir untuk mengabadikan setiap detik berharga dalam hidupmu dengan sentuhan visual yang hangat, natural, dan penuh cerita. Kami percaya setiap ekspresi dan langkah pencapaian layak disimpan dalam bingkai terbaik.
+          </p>
+          <p>
+            Mulai dari momen kelulusan, sesi bersama pasangan, hingga kebersamaan keluarga dan sahabat, tim kami siap memberikan pengalaman pemotretan yang nyaman dengan hasil editing berkualitas tinggi.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. OUR SERVICE SECTION (TOMBOL PER PAKET) -->
+      <section id="service" class="service-section container reveal">
+        <img src="Hoamm2.png" alt="" class="watermark-logo" style="bottom: 20px; right: -240px;" />
+        <div class="section-header stagger-item">
+          <h2>OUR SERVICE</h2>
+          <p>Klik masing-masing tombol paket di bawah untuk menampilkan atau menyembunyikan detail benefit dan harga.</p>
+        </div>
+
+        <div class="pricing-wrapper" id="pricing-wrapper">
+          <!-- Paket 1: Solo Moment -->
+          <div class="package-block open stagger-item">
+            <button type="button" class="package-toggle-btn" onclick="togglePackage(this)">
+              <span>Klik untuk paket "Solo Moment"</span>
+              <span class="pkg-chevron">▾</span>
+            </button>
+            <div class="package-collapsible">
+              <div class="package-row" onclick="selectPackage(this)">
+                <div class="benefit-card">
+                  <h4>Benefit :</h4>
+                  <ul>
+                    <li>1 Photographer</li>
+                    <li>1 Costume</li>
+                    <li>1 Hour Session Photo Session With Friend & Family</li>
+                    <li>Flexible Location (Client's Choice)</li>
+                    <li>Unlimited Shot & 15 Edited Photos</li>
+                    <li>All Soft File Delivered via Google Drive</li>
+                  </ul>
+                </div>
+                <div class="price-card">
+                  <div class="amount">200K</div>
+                  <div class="book-hint">Klik untuk booking paket ini →</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paket 2: Couple Moment -->
+          <div class="package-block align-right stagger-item">
+            <button type="button" class="package-toggle-btn" onclick="togglePackage(this)">
+              <span>Klik untuk paket "Couple Moment"</span>
+              <span class="pkg-chevron">▾</span>
+            </button>
+            <div class="package-collapsible">
+              <div class="package-row" onclick="selectPackage(this)">
+                <div class="price-card">
+                  <div class="amount">350K</div>
+                  <div class="book-hint">Klik untuk booking paket ini →</div>
+                </div>
+                <div class="benefit-card">
+                  <h4>Benefit :</h4>
+                  <ul>
+                    <li>1 Photographer</li>
+                    <li>2 Costumes</li>
+                    <li>1 Hour Session Photo Session With Friend & Family</li>
+                    <li>Flexible Location (Client's Choice)</li>
+                    <li>Unlimited Shot & 25 Edited Photos</li>
+                    <li>All Soft File Delivered via Google Drive</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paket 3: Group Moment -->
+          <div class="package-block stagger-item">
+            <button type="button" class="package-toggle-btn" onclick="togglePackage(this)">
+              <span>Klik untuk paket "Group Moment"</span>
+              <span class="pkg-chevron">▾</span>
+            </button>
+            <div class="package-collapsible">
+              <div class="package-row" onclick="selectPackage(this)">
+                <div class="benefit-card">
+                  <h4>Benefit :</h4>
+                  <ul>
+                    <li>1 Photographer</li>
+                    <li>1-2 Costumes</li>
+                    <li>1 Hour Session Photo Session With Friend & Family</li>
+                    <li>Flexible Location (Client's Choice)</li>
+                    <li>Unlimited Shot & 40 Edited Photos</li>
+                    <li>All Soft File Delivered via Google Drive</li>
+                  </ul>
+                </div>
+                <div class="price-card">
+                  <div class="amount">550K</div>
+                  <div class="book-hint">Klik untuk booking paket ini →</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!--
+            =========================================================================
+            PANDUAN MENAMBAH PAKET BARU DI KEMUDIAN HARI:
+            Salin blok <div class="package-block stagger-item"> ... </div> di atas.
+            - Jika ingin posisi tombol di kiri: gunakan class="package-block stagger-item"
+            - Jika ingin posisi tombol di kanan: gunakan class="package-block align-right stagger-item"
+            =========================================================================
+          -->
+        </div>
+      </section>
+
+      <!-- 4. CHECK AVAILABILITY SECTION -->
+      <section id="schedule" class="schedule-section container reveal">
+        <div class="section-header stagger-item">
+          <h2>CHECK AVAILABILITY!</h2>
+          <p>Semua jadwal tersedia setiap hari. Pilih tanggal yang kamu inginkan atau hubungi kontak kami untuk konfirmasi jam pemotretan.</p>
+        </div>
+
+        <div class="calendar-box stagger-item">
+          <div class="calendar-inner">
+            <div class="calendar-header">
+              <h3 id="calendar-month-label">Desember 2026</h3>
+              <div class="cal-nav">
+                <button type="button" id="prev-month" aria-label="Bulan sebelumnya">&lt;</button>
+                <button type="button" id="next-month" aria-label="Bulan berikutnya">&gt;</button>
+              </div>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+          </div>
+          <div class="calendar-status" id="calendar-status">
+            Jadwal terbuka setiap hari — silakan klik tanggal pilihanmu atau <a href="#contact">hubungi kontak kami di bawah</a>.
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. OUR PORTOFOLIO SECTION (SLIDESHOW) -->
+      <section id="portofolio" class="portfolio-section container reveal">
+        <div class="section-header stagger-item">
+          <h2>OUR PORTOFOLIO</h2>
+          <p>Geser ke samping untuk melihat hasil karya terbaik yang telah kami abadikan di berbagai momen spesial.</p>
+        </div>
+
+        <div class="portfolio-box stagger-item">
+          <div class="portfolio-tabs">
+            <button type="button" class="tab-btn active" data-category="graduation">Graduation</button>
+            <button type="button" class="tab-btn" data-category="other">Other</button>
+          </div>
+
+          <div class="slideshow-wrapper">
+            <button type="button" class="slide-arrow prev" id="slide-prev" aria-label="Foto sebelumnya">&#10094;</button>
+            <div class="portfolio-track" id="portfolio-track">
+              <!-- Slide diisi otomatis oleh JavaScript -->
+            </div>
+            <button type="button" class="slide-arrow next" id="slide-next" aria-label="Foto berikutnya">&#10095;</button>
+          </div>
+          <div class="slide-hint">← Geser atau klik panah untuk melihat foto berikutnya →</div>
+        </div>
+      </section>
+
+      <!-- 6. OUR CONTACT & PROFILE SECTION -->
+      <section id="contact" class="contact-section container reveal">
+        <img src="Hoamm2.png" alt="" class="watermark-logo" style="top: -60px; left: -240px;" />
+        <div class="section-header stagger-item">
+          <h2>OUR CONTACT & PROFILE</h2>
+          <p>Hubungi kami langsung melalui Instagram atau WhatsApp untuk konsultasi konsep, lokasi, dan pemesanan jadwal.</p>
+        </div>
+
+        <div class="social-links stagger-item">
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/azizivisuals" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="Instagram Azizivisuals">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/message/XCKJQHP3XVEUC1" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="WhatsApp Azizivisuals">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. FOOTER -->
+    <footer class="container reveal">
+      <div class="footer-inner stagger-item">
+        <strong>AZIZIVISUALS PHOTOGRAPHY</strong>
+        Capturing Moments, Creating Memories.<br />
+        © 2026 Azizivisuals Photography. All rights reserved.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Link WhatsApp resmi AZIZIVISUALS
+    const WHATSAPP_URL = "https://wa.me/message/XCKJQHP3XVEUC1";
+
+    // Navigasi Smooth ke Section Our Service
+    const navServiceBtn = document.getElementById("nav-service");
+    const heroServiceBtn = document.getElementById("hero-service-btn");
+
+    function scrollToService(e) {
+      if (e) e.preventDefault();
+      document.getElementById("service").scrollIntoView({ behavior: "smooth" });
+    }
+
+    navServiceBtn.addEventListener("click", scrollToService);
+    heroServiceBtn.addEventListener("click", scrollToService);
+
+    // Transisi Buka/Tutup Per Paket (Accordion Smooth)
+    function togglePackage(buttonElement) {
+      const currentBlock = buttonElement.closest(".package-block");
+      currentBlock.classList.toggle("open");
+    }
+
+    // Pilih Paket & Arahkan ke WhatsApp
+    function selectPackage(element) {
+      document.querySelectorAll(".package-row").forEach(row => row.classList.remove("selected"));
+      element.classList.add("selected");
+      setTimeout(() => {
+        window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer");
+      }, 140);
+    }
+
+    // Transisi Kalender Interaktif (Isi angka tanggal yang sudah penuh di dalam booked: [ ])
+    const months = [
+      { name: "Desember 2026", days: 31, booked: [] },
+      { name: "Januari 2027", days: 31, booked: [] },
+      { name: "Februari 2027", days: 28, booked: [] },
+      { name: "Maret 2027", days: 31, booked: [] }
+    ];
+    let currentMonthIndex = 0;
+
+    const calendarGrid = document.getElementById("calendar-grid");
+    const monthLabel = document.getElementById("calendar-month-label");
+    const calendarStatus = document.getElementById("calendar-status");
+
+    function updateStatusText(htmlContent) {
+      calendarStatus.classList.add("is-updating");
+      setTimeout(() => {
+        calendarStatus.innerHTML = htmlContent;
+        calendarStatus.classList.remove("is-updating");
+      }, 120);
+    }
+
+    function renderCalendar() {
+      const month = months[currentMonthIndex];
+      calendarGrid.classList.add("is-switching");
+      monthLabel.style.opacity = "0";
+
+      setTimeout(() => {
+        monthLabel.textContent = month.name;
+        monthLabel.style.opacity = "1";
+        calendarGrid.innerHTML = "";
+
+        for (let d = 1; d <= month.days; d++) {
+          const dayBtn = document.createElement("div");
+          dayBtn.className = "cal-day";
+          dayBtn.textContent = d;
+
+          if (month.booked.includes(d)) {
+            dayBtn.classList.add("booked");
+            dayBtn.title = "Jadwal sudah penuh";
+            dayBtn.addEventListener("click", () => {
+              updateStatusText(
+                `Maaf, tanggal <strong>${d} ${month.name}</strong> sudah penuh (Booked). Silakan pilih tanggal lain atau <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">tanyakan slot cadangan via WA</a>.`
+              );
+            });
+          } else {
+            dayBtn.title = "Tersedia";
+            dayBtn.addEventListener("click", () => {
+              document.querySelectorAll(".cal-day").forEach(el => el.classList.remove("selected"));
+              dayBtn.classList.add("selected");
+              const dateStr = `${d} ${month.name}`;
+              updateStatusText(
+                `Jadwal <strong>${dateStr}</strong> tersedia! Silakan <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">hubungi WhatsApp kami</a> atau <a href="#contact">lihat bagian Contact</a> untuk reservasi jam.`
+              );
+            });
+          }
+
+          calendarGrid.appendChild(dayBtn);
+        }
+
+        calendarGrid.classList.remove("is-switching");
+      }, 140);
+    }
+
+    document.getElementById("prev-month").addEventListener("click", () => {
+      currentMonthIndex = (currentMonthIndex - 1 + months.length) % months.length;
+      renderCalendar();
+    });
+
+    document.getElementById("next-month").addEventListener("click", () => {
+      currentMonthIndex = (currentMonthIndex + 1) % months.length;
+      renderCalendar();
+    });
+
+    renderCalendar();
+
+    // Transisi Portofolio Slideshow (1 Foto Utama + Preview Kanan)
+    const portfolioData = {
+      graduation: [
+        { img: "127227.jpg.jpeg", title: "Universitas Brawijaya Graduation" },
+        { img: "127229.jpg.jpeg", title: "Campus Garden Session" },
+        { img: "127242.jpg.jpeg", title: "Family Graduation Moment" },
+        { img: "108300.jpg.jpeg", title: "Minimalist Architecture Portrait" },
+        { img: "1789890339988.jpg", title: "Candid Graduation Expression" },
+        { img: "1789893504463.jpg", title: "Outdoor Campus Portrait" },
+        { img: "1789905514016.jpg", title: "Golden Hour Graduation" },
+        { img: "1789905687148.jpg", title: "Natural Greenery Frame" },
+        { img: "1789905904902.jpg", title: "Indoor Staircase Session" }
+      ],
+      other: [
+        { img: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80", title: "Couple Warm Tone Session" },
+        { img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80", title: "Personal Branding Portrait" },
+        { img: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80", title: "Group & Bestie Moments" }
+      ]
+    };
+
+    const portfolioTrack = document.getElementById("portfolio-track");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const slidePrevBtn = document.getElementById("slide-prev");
+    const slideNextBtn = document.getElementById("slide-next");
+
+    function renderPortfolio(category) {
+      const items = portfolioData[category];
+      portfolioTrack.classList.add("is-switching");
+
+      setTimeout(() => {
+        portfolioTrack.innerHTML = items
+          .map(
+            (item, idx) => `
+            <div class="portfolio-slide">
+              <img src="${item.img}" alt="${item.title}" loading="lazy" />
+              <div class="portfolio-caption">
+                <span class="caption-title">${item.title}</span>
+                <span class="slide-counter">${idx + 1} / ${items.length}</span>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+        portfolioTrack.scrollLeft = 0;
+        portfolioTrack.classList.remove("is-switching");
+      }, 180);
+    }
+
+    slidePrevBtn.addEventListener("click", () => {
+      const slideWidth = portfolioTrack.querySelector(".portfolio-slide")?.offsetWidth || 300;
+      portfolioTrack.scrollBy({ left: -(slideWidth + 16), behavior: "smooth" });
+    });
+
+    slideNextBtn.addEventListener("click", () => {
+      const slideWidth = portfolioTrack.querySelector(".portfolio-slide")?.offsetWidth || 300;
+      portfolioTrack.scrollBy({ left: slideWidth + 16, behavior: "smooth" });
+    });
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderPortfolio(btn.dataset.category);
+      });
+    });
+
+    renderPortfolio("graduation");
+
+    // Transisi Scroll Reveal Berurutan & Active Nav Highlight
+    const revealElements = document.querySelectorAll(".reveal");
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-btn");
+
+    function handleScroll() {
+      const triggerBottom = window.innerHeight * 0.9;
+      revealElements.forEach(el => {
+        const boxTop = el.getBoundingClientRect().top;
+        if (boxTop < triggerBottom) {
+          el.classList.add("active");
+        }
+      });
+
+      let currentSection = "home";
+      sections.forEach(sec => {
+        const top = window.scrollY;
+        const offset = sec.offsetTop - 170;
+        const height = sec.offsetHeight;
+        if (top >= offset && top < offset + height) {
+          currentSection = sec.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === `#${currentSection}`) {
+          link.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+  </script>
+</body>
+</html>
