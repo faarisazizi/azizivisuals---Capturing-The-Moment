@@ -307,7 +307,7 @@
     /* Section Title General */
     .section-header {
       text-align: center;
-      margin-bottom: 42px;
+      margin-bottom: 34px;
     }
 
     .section-header h2 {
@@ -325,104 +325,123 @@
       margin: 0 auto;
     }
 
-    /* OUR SERVICE SECTION (TOMBOL PER PAKET) */
+    /* ========================================================
+       OUR SERVICE SECTION (3 KOTAK SEJAJAR + MODE BERGANTIAN)
+       ======================================================== */
     .service-section {
       padding: 90px 0 110px;
       position: relative;
     }
 
+    /* Baris 3 Kotak Pilihan Paket Sejajar di Bawah Deskripsi */
+    .package-selector-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .pkg-selector-box {
+      background: #1b1815;
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 15px 26px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 210px;
+      transition: var(--transition-smooth);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .pkg-selector-box:hover {
+      background: #26211d;
+      border-color: var(--accent-taupe);
+      transform: translateY(-3px);
+    }
+
+    .pkg-selector-box:active {
+      transform: scale(0.97);
+    }
+
+    .pkg-selector-box.active {
+      background: var(--accent-taupe);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 26px rgba(102, 88, 76, 0.42);
+    }
+
+    .pkg-selector-box .pkg-chevron {
+      display: inline-block;
+      font-size: 0.85rem;
+      transition: transform 0.38s var(--ease-out-smooth);
+    }
+
+    .pkg-selector-box.active .pkg-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Wadah Paket (Tertutup Awal, Tampil Bergantian 1 per 1) */
     .pricing-wrapper {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 0;
     }
 
     .package-block {
       display: flex;
       flex-direction: column;
       gap: 14px;
-      transition: var(--transition-smooth);
-    }
-
-    .package-block.align-right {
-      align-items: flex-end;
-    }
-
-    /* Tombol Buka/Tutup Per Paket */
-    .package-toggle-btn {
-      background: var(--accent-pill);
-      color: var(--text-primary);
-      padding: 12px 26px;
-      border-radius: 30px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      width: fit-content;
-      border: 1px solid var(--border-subtle);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: var(--transition-smooth);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-    }
-
-    .package-toggle-btn:hover {
-      background: var(--accent-taupe);
-      border-color: rgba(255, 255, 255, 0.25);
-      transform: translateY(-2px);
-    }
-
-    .package-toggle-btn:active {
-      transform: scale(0.97);
-    }
-
-    .package-block.open .package-toggle-btn {
-      background: var(--accent-taupe);
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-
-    .pkg-chevron {
-      display: inline-block;
-      font-size: 0.85rem;
-      transition: transform 0.38s var(--ease-out-smooth);
-    }
-
-    .package-block.open .pkg-chevron {
-      transform: rotate(180deg);
-    }
-
-    /* Panel Konten Paket yang Muncul/Hilang Halus */
-    .package-collapsible {
       width: 100%;
       max-height: 0;
       opacity: 0;
       overflow: hidden;
-      transform: translateY(-8px);
+      margin-bottom: 0;
+      transform: translateY(-10px) scale(0.99);
       pointer-events: none;
       transition: max-height 0.55s var(--ease-out-smooth),
-                  opacity 0.42s var(--ease-out-smooth),
-                  transform 0.45s var(--ease-out-smooth);
+                  opacity 0.4s var(--ease-out-smooth),
+                  transform 0.42s var(--ease-out-smooth);
     }
 
-    .package-block.open .package-collapsible {
-      max-height: 700px;
+    .package-block.open {
+      max-height: 750px;
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
       pointer-events: auto;
       padding-top: 4px;
       padding-bottom: 6px;
     }
 
+    /* Kotak Tulisan Nama Paket Statis (Non-Interaktif) */
+    .package-static-pill {
+      background: var(--accent-pill);
+      color: var(--text-primary);
+      padding: 9px 26px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      width: fit-content;
+      border: 1px solid var(--border-subtle);
+      user-select: none;
+      pointer-events: none;
+      cursor: default;
+    }
+
+    /* Susunan Seragam untuk Semua Paket: Benefit di Kiri, Harga di Kanan */
     .package-row {
       display: grid;
       grid-template-columns: 1fr 280px;
       gap: 20px;
       width: 100%;
       cursor: pointer;
-    }
-
-    .package-block.align-right .package-row {
-      grid-template-columns: 280px 1fr;
     }
 
     .benefit-card,
@@ -929,7 +948,7 @@
       }
 
       .hero {
-        padding: 88px 0 60px;
+        padding: 88px 0 46px;
       }
 
       .hero h1 {
@@ -949,8 +968,8 @@
 
       .about-section {
         grid-template-columns: 1fr;
-        gap: 28px;
-        padding: 40px 0 76px;
+        gap: 24px;
+        padding: 32px 0 44px;
         text-align: center;
       }
 
@@ -976,7 +995,7 @@
       }
 
       .section-header {
-        margin-bottom: 34px;
+        margin-bottom: 22px;
       }
 
       .section-header p {
@@ -984,35 +1003,39 @@
         padding: 0 8px;
       }
 
+      /* Gap Antar Section di HP Dikurangi Setengahnya */
       .service-section {
-        padding: 76px 0 84px;
+        padding: 38px 0 42px;
       }
 
       .schedule-section {
-        padding: 84px 0;
+        padding: 42px 0;
       }
 
       .portfolio-section {
-        padding: 84px 0;
+        padding: 42px 0;
       }
 
       .contact-section {
-        padding: 84px 0 72px;
+        padding: 42px 0 48px;
       }
 
-      .package-toggle-btn {
-        padding: 10px 20px;
-        font-size: 0.8rem;
+      /* 3 Kotak Pilihan Paket di HP Tetap Rapi & Proporsional */
+      .package-selector-bar {
+        gap: 10px;
+        margin-bottom: 22px;
       }
 
-      .package-row,
-      .package-block.align-right .package-row {
+      .pkg-selector-box {
+        padding: 11px 16px;
+        font-size: 0.78rem;
+        min-width: unset;
+        border-radius: 14px;
+      }
+
+      .package-row {
         grid-template-columns: 1fr;
         gap: 14px;
-      }
-
-      .package-block.align-right {
-        align-items: flex-start;
       }
 
       .benefit-card,
@@ -1055,11 +1078,11 @@
       }
 
       footer.container {
-        padding-bottom: 72px;
+        padding-bottom: 64px;
       }
 
       .footer-inner {
-        padding-top: 28px;
+        padding-top: 26px;
         font-size: 0.74rem;
       }
 
@@ -1124,104 +1147,102 @@
         </div>
       </section>
 
-      <!-- 3. OUR SERVICE SECTION (TOMBOL PER PAKET) -->
+      <!-- 3. OUR SERVICE SECTION (3 KOTAK SEJAJAR + MODE BERGANTIAN + SUSUNAN HARGA SERAGAM) -->
       <section id="service" class="service-section container reveal">
         <img src="Hoamm2.png" alt="" class="watermark-logo" style="bottom: 20px; right: -240px;" />
         <div class="section-header stagger-item">
           <h2>OUR SERVICE</h2>
-          <p>Klik masing-masing tombol paket di bawah untuk menampilkan atau menyembunyikan detail benefit dan harga.</p>
+          <p>Pilih kotak paket di bawah untuk melihat detail benefit dan harga masing-masing layanan.</p>
         </div>
 
+        <!-- Baris 3 Kotak Interaktif Sejajar -->
+        <div class="package-selector-bar stagger-item">
+          <button type="button" class="pkg-selector-box" data-target="pkg-solo" onclick="togglePackageBox(this)">
+            <span>Solo Moment</span>
+            <span class="pkg-chevron">▾</span>
+          </button>
+          <button type="button" class="pkg-selector-box" data-target="pkg-couple" onclick="togglePackageBox(this)">
+            <span>Couple Moment</span>
+            <span class="pkg-chevron">▾</span>
+          </button>
+          <button type="button" class="pkg-selector-box" data-target="pkg-group" onclick="togglePackageBox(this)">
+            <span>Group Moment</span>
+            <span class="pkg-chevron">▾</span>
+          </button>
+          <!--
+            PANDUAN MENAMBAH TOMBOL PAKET BARU DI KEMUDIAN HARI:
+            Salin 1 baris <button type="button" class="pkg-selector-box" data-target="pkg-nama" onclick="togglePackageBox(this)"> ... </button>
+            lalu samakan data-target="pkg-nama" dengan id="pkg-nama" pada blok paket di bawah.
+          -->
+        </div>
+
+        <!-- Konten Tiap Paket (Tertutup di Awal, Susunan Benefit Kiri & Harga Kanan Seragam) -->
         <div class="pricing-wrapper" id="pricing-wrapper">
           <!-- Paket 1: Solo Moment -->
-          <div class="package-block open stagger-item">
-            <button type="button" class="package-toggle-btn" onclick="togglePackage(this)">
-              <span>Klik untuk paket "Solo Moment"</span>
-              <span class="pkg-chevron">▾</span>
-            </button>
-            <div class="package-collapsible">
-              <div class="package-row" onclick="selectPackage(this)">
-                <div class="benefit-card">
-                  <h4>Benefit :</h4>
-                  <ul>
-                    <li>1 Photographer</li>
-                    <li>1 Costume</li>
-                    <li>1 Hour Session Photo Session With Friend & Family</li>
-                    <li>Flexible Location (Client's Choice)</li>
-                    <li>Unlimited Shot & 15 Edited Photos</li>
-                    <li>All Soft File Delivered via Google Drive</li>
-                  </ul>
-                </div>
-                <div class="price-card">
-                  <div class="amount">200K</div>
-                  <div class="book-hint">Klik untuk booking paket ini →</div>
-                </div>
+          <div class="package-block" id="pkg-solo">
+            <div class="package-static-pill">Solo Moment</div>
+            <div class="package-row" onclick="selectPackage(this)">
+              <div class="benefit-card">
+                <h4>Benefit :</h4>
+                <ul>
+                  <li>1 Photographer</li>
+                  <li>1 Graduation</li>
+                  <li>1 Hour Session Photo Session With Friend & Family</li>
+                  <li>Flexible Location (Client's Choice)</li>
+                  <li>Unlimited Shot & 15 Edited Photos</li>
+                  <li>All Soft File Delivered via Google Drive</li>
+                </ul>
+              </div>
+              <div class="price-card">
+                <div class="amount">200K</div>
+                <div class="book-hint">Klik untuk booking paket ini →</div>
               </div>
             </div>
           </div>
 
-          <!-- Paket 2: Couple Moment -->
-          <div class="package-block align-right stagger-item">
-            <button type="button" class="package-toggle-btn" onclick="togglePackage(this)">
-              <span>Klik untuk paket "Couple Moment"</span>
-              <span class="pkg-chevron">▾</span>
-            </button>
-            <div class="package-collapsible">
-              <div class="package-row" onclick="selectPackage(this)">
-                <div class="price-card">
-                  <div class="amount">350K</div>
-                  <div class="book-hint">Klik untuk booking paket ini →</div>
-                </div>
-                <div class="benefit-card">
-                  <h4>Benefit :</h4>
-                  <ul>
-                    <li>1 Photographer</li>
-                    <li>2 Costumes</li>
-                    <li>1 Hour Session Photo Session With Friend & Family</li>
-                    <li>Flexible Location (Client's Choice)</li>
-                    <li>Unlimited Shot & 25 Edited Photos</li>
-                    <li>All Soft File Delivered via Google Drive</li>
-                  </ul>
-                </div>
+          <!-- Paket 2: Couple Moment (Susunan Disamakan: Benefit Kiri, Harga Kanan) -->
+          <div class="package-block" id="pkg-couple">
+            <div class="package-static-pill">Couple Moment</div>
+            <div class="package-row" onclick="selectPackage(this)">
+              <div class="benefit-card">
+                <h4>Benefit :</h4>
+                <ul>
+                  <li>1 Photographer</li>
+                  <li>2 Graduations</li>
+                  <li>1 Hour Session Photo Session With Friend & Family</li>
+                  <li>Flexible Location (Client's Choice)</li>
+                  <li>Unlimited Shot & 20 Edited Photos</li>
+                  <li>All Soft File Delivered via Google Drive</li>
+                </ul>
+              </div>
+              <div class="price-card">
+                <div class="amount">350K</div>
+                <div class="book-hint">Klik untuk booking paket ini →</div>
               </div>
             </div>
           </div>
 
           <!-- Paket 3: Group Moment -->
-          <div class="package-block stagger-item">
-            <button type="button" class="package-toggle-btn" onclick="togglePackage(this)">
-              <span>Klik untuk paket "Group Moment"</span>
-              <span class="pkg-chevron">▾</span>
-            </button>
-            <div class="package-collapsible">
-              <div class="package-row" onclick="selectPackage(this)">
-                <div class="benefit-card">
-                  <h4>Benefit :</h4>
-                  <ul>
-                    <li>1 Photographer</li>
-                    <li>1-2 Costumes</li>
-                    <li>1 Hour Session Photo Session With Friend & Family</li>
-                    <li>Flexible Location (Client's Choice)</li>
-                    <li>Unlimited Shot & 40 Edited Photos</li>
-                    <li>All Soft File Delivered via Google Drive</li>
-                  </ul>
-                </div>
-                <div class="price-card">
-                  <div class="amount">550K</div>
-                  <div class="book-hint">Klik untuk booking paket ini →</div>
-                </div>
+          <div class="package-block" id="pkg-group">
+            <div class="package-static-pill">Group Moment</div>
+            <div class="package-row" onclick="selectPackage(this)">
+              <div class="benefit-card">
+                <h4>Benefit :</h4>
+                <ul>
+                  <li>1 Photographer</li>
+                  <li>3+ Graduations</li>
+                  <li>1 Hour Session Photo Session With Friend & Family</li>
+                  <li>Flexible Location (Client's Choice)</li>
+                  <li>Unlimited Shot & 30 Edited Photos</li>
+                  <li>All Soft File Delivered via Google Drive</li>
+                </ul>
+              </div>
+              <div class="price-card">
+                <div class="amount">550K</div>
+                <div class="book-hint">Klik untuk booking paket ini →</div>
               </div>
             </div>
           </div>
-
-          <!--
-            =========================================================================
-            PANDUAN MENAMBAH PAKET BARU DI KEMUDIAN HARI:
-            Salin blok <div class="package-block stagger-item"> ... </div> di atas.
-            - Jika ingin posisi tombol di kiri: gunakan class="package-block stagger-item"
-            - Jika ingin posisi tombol di kanan: gunakan class="package-block align-right stagger-item"
-            =========================================================================
-          -->
         </div>
       </section>
 
@@ -1315,25 +1336,99 @@
     // Link WhatsApp resmi AZIZIVISUALS
     const WHATSAPP_URL = "https://wa.me/message/XCKJQHP3XVEUC1";
 
-    // Navigasi Smooth ke Section Our Service
-    const navServiceBtn = document.getElementById("nav-service");
+    // Smooth Scroll Kustom dengan Kurva Ease-In-Out Lembut untuk Semua Tombol Navigasi
+    let isManualScrolling = false;
+
+    function smoothScrollToSection(targetId) {
+      const targetElement = document.getElementById(targetId);
+      if (!targetElement) return;
+
+      if (targetElement.classList.contains("reveal")) {
+        targetElement.classList.add("active");
+      }
+
+      isManualScrolling = true;
+      const navOffset = 65;
+      const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - navOffset;
+      const startPosition = window.scrollY;
+      const distance = targetPosition - startPosition;
+      const duration = 750;
+      let startTime = null;
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function animationStep(currentTime) {
+        if (startTime === null) startTime = currentTime;
+        const timeElapsed = currentTime - startTime;
+        const progress = Math.min(timeElapsed / duration, 1);
+        const ease = easeInOutCubic(progress);
+
+        window.scrollTo(0, startPosition + distance * ease);
+
+        if (timeElapsed < duration) {
+          requestAnimationFrame(animationStep);
+        } else {
+          isManualScrolling = false;
+          handleScroll();
+        }
+      }
+
+      requestAnimationFrame(animationStep);
+    }
+
+    // Terapkan ke seluruh 5 tombol navigasi atas (Home, Service, Schedule, Portofolio, Contact)
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", function (e) {
+        const href = this.getAttribute("href");
+        if (href && href.startsWith("#")) {
+          e.preventDefault();
+          document.querySelectorAll(".nav-btn").forEach(nav => nav.classList.remove("active"));
+          this.classList.add("active");
+          smoothScrollToSection(href.substring(1));
+        }
+      });
+    });
+
+    // Terapkan juga ke tombol "View our Service" di Hero & link menuju Contact di kalender
     const heroServiceBtn = document.getElementById("hero-service-btn");
-
-    function scrollToService(e) {
-      if (e) e.preventDefault();
-      document.getElementById("service").scrollIntoView({ behavior: "smooth" });
+    if (heroServiceBtn) {
+      heroServiceBtn.addEventListener("click", e => {
+        e.preventDefault();
+        smoothScrollToSection("service");
+      });
     }
 
-    navServiceBtn.addEventListener("click", scrollToService);
-    heroServiceBtn.addEventListener("click", scrollToService);
+    document.addEventListener("click", e => {
+      const anchor = e.target.closest('a[href^="#"]');
+      if (anchor && !anchor.classList.contains("nav-btn")) {
+        const id = anchor.getAttribute("href").substring(1);
+        if (document.getElementById(id)) {
+          e.preventDefault();
+          smoothScrollToSection(id);
+        }
+      }
+    });
 
-    // Transisi Buka/Tutup Per Paket (Accordion Smooth)
-    function togglePackage(buttonElement) {
-      const currentBlock = buttonElement.closest(".package-block");
-      currentBlock.classList.toggle("open");
+    // Transisi Buka/Tutup Kotak Paket (Mode Bergantian: Hanya 1 Paket Terbuka dalam Satu Waktu)
+    function togglePackageBox(buttonElement) {
+      const targetId = buttonElement.getAttribute("data-target");
+      const targetBlock = document.getElementById(targetId);
+      if (!targetBlock) return;
+
+      const isAlreadyOpen = targetBlock.classList.contains("open");
+
+      document.querySelectorAll(".pkg-selector-box").forEach(btn => btn.classList.remove("active"));
+      document.querySelectorAll(".package-block").forEach(block => block.classList.remove("open"));
+
+      if (!isAlreadyOpen) {
+        buttonElement.classList.add("active");
+        targetBlock.classList.add("open");
+      }
     }
 
-    // Pilih Paket & Arahkan ke WhatsApp
+    // Pilih Kartu Paket & Arahkan ke WhatsApp
     function selectPackage(element) {
       document.querySelectorAll(".package-row").forEach(row => row.classList.remove("selected"));
       element.classList.add("selected");
@@ -1485,7 +1580,7 @@
 
     renderPortfolio("graduation");
 
-    // Transisi Scroll Reveal Berurutan & Active Nav Highlight
+    // Transisi Scroll Reveal Berurutan & Active Nav Highlight (Mendeteksi Dasar Halaman Contact)
     const revealElements = document.querySelectorAll(".reveal");
     const sections = document.querySelectorAll("section[id]");
     const navLinks = document.querySelectorAll(".nav-btn");
@@ -1499,15 +1594,24 @@
         }
       });
 
+      if (isManualScrolling) return;
+
       let currentSection = "home";
-      sections.forEach(sec => {
-        const top = window.scrollY;
-        const offset = sec.offsetTop - 170;
-        const height = sec.offsetHeight;
-        if (top >= offset && top < offset + height) {
-          currentSection = sec.getAttribute("id");
-        }
-      });
+      const scrollPosition = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const fullHeight = document.documentElement.scrollHeight;
+
+      if (scrollPosition + windowHeight >= fullHeight - 40) {
+        currentSection = "contact";
+      } else {
+        sections.forEach(sec => {
+          const offset = sec.offsetTop - 200;
+          const height = sec.offsetHeight;
+          if (scrollPosition >= offset && scrollPosition < offset + height) {
+            currentSection = sec.getAttribute("id");
+          }
+        });
+      }
 
       navLinks.forEach(link => {
         link.classList.remove("active");
